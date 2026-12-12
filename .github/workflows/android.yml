@@ -22,6 +22,11 @@ jobs:
       - name: Extract Android project
         run: unzip -q UNO_ARENA_Android_Starter.zip -d .
 
+      - name: Apply source compatibility fixes
+        run: |
+          sed -i 's/firebase-bom:35.3.0/firebase-bom:33.7.0/' UNO_ARENA_Android/app/build.gradle.kts
+          cp .github/patches/VoiceChatManager.kt UNO_ARENA_Android/app/src/main/java/com/unoarena/app/data/VoiceChatManager.kt
+
       - name: Set up Java 17
         uses: actions/setup-java@v5
         with:
@@ -48,7 +53,7 @@ jobs:
 
       - name: Run unit tests and build debug APK
         working-directory: UNO_ARENA_Android
-        run: gradle --no-daemon testDebugUnitTest assembleDebug
+        run: gradle --no-daemon --stacktrace --console=plain testDebugUnitTest assembleDebug
 
       - name: Upload debug APK
         if: success()
