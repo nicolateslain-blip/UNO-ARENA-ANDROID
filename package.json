@@ -1,0 +1,11 @@
+{
+  "name": "uno-arena-services",
+  "private": true,
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "livekit-server-sdk": "^2.9.0"
+  }
+}
