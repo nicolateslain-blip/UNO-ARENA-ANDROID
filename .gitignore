@@ -1,0 +1,11 @@
+# Local Firebase client configuration (add only if intentionally publishing it)
+google-services.json
+**/google-services.json
+
+# Never commit service-account credentials or deployment secrets
+service-account*.json
+*serviceAccount*.json
+.env
+.env.*
+*.jks
+*.keystore
