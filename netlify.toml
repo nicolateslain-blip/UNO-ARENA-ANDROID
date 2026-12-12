@@ -1,0 +1,7 @@
+[build]
+  command = "mkdir -p public && unzip -oq UNO_ARENA_Android_Starter.zip -d . && cp -R UNO_ARENA_Android/public/. public/"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
